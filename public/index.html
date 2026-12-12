@@ -2,9 +2,28 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Streamly</title>
+  <script type="module" src="/discover.js"></script>
 </head>
 <body>
-  <h1>Streamly</h1>
+  <header class="site-header">
+    <div class="page-width header-content">
+      <h1>Streamly</h1>
+      <nav aria-label="Main navigation">
+        <a href="/" aria-current="page">Home</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page-width">
+    <h2 id="discover-heading" tabindex="-1">Discover</h2>
+    <p id="catalog-status" role="status">Loading movies…</p>
+    <ul id="movie-grid" class="movie-grid" aria-label="Movies"></ul>
+    <nav id="pagination" class="pagination" aria-label="Movie pages" hidden>
+      <button id="previous-page" type="button" disabled>Previous</button>
+      <span id="page-number" aria-live="polite"></span>
+      <button id="next-page" type="button" disabled>Next</button>
+    </nav>
+  </main>
 </body>
 </html>
