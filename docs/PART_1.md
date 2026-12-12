@@ -8,7 +8,7 @@ Streamly is a web application inspired by streaming platforms, designed to help 
 
 The application includes four main features:
 
-1. **Movie Catalog & Discover:** Browse randomly selected movies.
+1. **Movie Catalog & Discover:** Browse movies in the order they appear in the dataset.
 2. **Search & Filtering:** Search by movie title, genre, and release year.
 3. **Movie Details:** View a movie's poster, synopsis, release date, genres, and rating.
 4. **Movie Collections & Rankings:** Explore movies by popularity, release date, average rating, and number of votes.
@@ -33,7 +33,7 @@ Each team member is responsible for one feature. The following scenarios represe
 
 | Member    | Feature                  | Suggested scenarios                                                                                                                                                       |
 | --------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Person 1  | **Home Page & Discover** | Display the Home page; display randomly selected movies with posters and titles; navigate to the next page; navigate to the previous page; handle an empty movie catalog. |
+| Person 1  | **Home Page & Discover** | Display the Home page; display movies with posters and titles in dataset order; navigate to the next page; navigate to the previous page; handle an empty movie catalog. |
 | Person 2  | **Search & Filtering**   | Search by title; display a message when no movies match; filter by genre; filter by release year; apply multiple filters simultaneously.                                  |
 | Person 3  | **Movie Details**        | Open movie details; display the poster and synopsis; display release date and genres; display rating; display a trailer/video placeholder.                                |
 | Person 4  | **Movie Collections**    | Display Popular; display Latest; display Top Rated; display Most Voted; switch between collection tabs.                                                                   |
@@ -83,6 +83,7 @@ Use the **TMDB 5000 Movies dataset in JSON format**. The following fields suppor
 
 | Dataset field  | Purpose                                      |
 | -------------- | -------------------------------------------- |
+| `id`           | TMDB movie ID used to look up movie details   |
 | `title`        | Movie titles and search                      |
 | `poster_path`  | Movie posters                                |
 | `genres`       | Genre filtering and movie details            |
@@ -91,12 +92,10 @@ Use the **TMDB 5000 Movies dataset in JSON format**. The following fields suppor
 | `vote_count`   | Most Voted collection                        |
 | `popularity`   | Popular collection                           |
 | `overview`     | Movie synopsis                               |
-| `revenue`      | Optional additional information              |
-| `runtime`      | Optional additional information              |
 
 **Collection logic:**
 
-- **Discover:** Randomly selected movies.
+- **Discover:** Show movies in the order they appear in `data/movies.json`, with 20 movies per page.
 - **Popular:** Sort by `popularity`, highest first.
 - **Latest:** Sort by `release_date`, newest first.
 - **Top Rated:** Sort by `vote_average`, highest first.
