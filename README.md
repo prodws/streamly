@@ -14,6 +14,14 @@ npm run dev
 
 Open `http://127.0.0.1:3000` to view Streamly locally. Cucumber starts its own server for tests. The first run may need internet access to download ChromeDriver.
 
+## Test report
+
+Run the Cucumber suite and regenerate the HTML report from the project root.
+
+```bash
+npm test -- --format html:test-report.html
+```
+
 ## Movie data
 
 `data/movies.json` contains 4,594 movies from the [TMDB 5000 Movie Dataset](https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata), with poster paths added from [The Movies Dataset](https://www.kaggle.com/datasets/rounakbanik/the-movies-dataset).
