@@ -11,7 +11,7 @@ The application includes four main features:
 1. **Movie Catalog & Discover:** Browse movies in the order they appear in the dataset.
 2. **Search & Filtering:** Search by movie title, genre, and release year.
 3. **Movie Details:** View a movie's poster, synopsis, release date, genres, and rating.
-4. **Movie Collections & Rankings:** Explore movies by popularity, release date, average rating, and number of votes.
+4. **Rankings:** Explore movies by popularity, release date, average rating, and number of votes on a dedicated page.
 
 The goal of Part 1 is to design, develop, and test the application using **Behavior-Driven Development (BDD)**. Expected behavior will be defined through Gherkin scenarios, implemented, and verified using automated tests.
 
@@ -31,13 +31,13 @@ The goal of Part 1 is to design, develop, and test the application using **Behav
 
 Each team member is responsible for one feature. The following scenarios represent the minimum suggested scope. Each member must implement at least five scenarios and may add more.
 
-| Member    | Feature                  | Suggested scenarios                                                                                                                                                       |
-| --------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Member    | Feature                  | Suggested scenarios                                                                                                                                                      |
+| --------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Person 1  | **Home Page & Discover** | Display the Home page; display movies with posters and titles in dataset order; navigate to the next page; navigate to the previous page; handle an empty movie catalog. |
-| Person 2  | **Search & Filtering**   | Search by title; display a message when no movies match; filter by genre; filter by release year; apply multiple filters simultaneously.                                  |
-| Person 3  | **Movie Details**        | Open movie details; display the poster and synopsis; display release date and genres; display rating; display a trailer/video placeholder.                                |
-| Person 4  | **Movie Collections**    | Display Popular; display Latest; display Top Rated; display Most Voted; switch between collection tabs.                                                                   |
-| **Total** | **4 features**           | **20 suggested scenarios**                                                                                                                                                |
+| Person 2  | **Search & Filtering**   | Search by title; display a message when no movies match; filter by genre; filter by release year; apply multiple filters simultaneously.                                 |
+| Person 3  | **Movie Details**        | Open movie details; display the poster and synopsis; display release date and genres; display rating; display a trailer/video placeholder.                               |
+| Person 4  | **Rankings Page**        | Display the Popular, Latest, Top Rated, and Most Voted tabs. Test each ranking and switching between tabs.                                                               |
+| **Total** | **4 features**           | **20 suggested scenarios**                                                                                                                                               |
 
 ### Member Responsibilities
 
@@ -53,29 +53,32 @@ Each member must:
 - **Person 1:** Implement the Home page, shared movie grid, and basic pagination.
 - **Person 2:** Implement the Search page and filtering using the shared movie grid.
 - **Person 3:** Implement the Movie Details page.
-- **Person 4:** Implement the movie collections using the shared movie grid.
+- **Person 4** implements the separate Rankings page and its four tabs using the shared movie grid.
 
 ### Navigation
 
-- Main navigation: `Home | Search`
-- Home tabs: `Discover | Popular | Latest | Top Rated | Most Voted`
+- The main navigation is `Home | Sear ch | Rankings`.
+- Home shows Discover in dataset order.
+- The Rankings page has four tabs in this order, `Popular | Latest | Top Rated | Most Voted`.
 
 ### Shared Movie Display
 
 - Grid: 5 columns × 4 rows.
 - 20 movies per page.
 - Each movie card displays a poster and title.
-- The same reusable movie grid is used on Home, Search, and Collections.
+- The same reusable movie grid is used on Home, Search, and Rankings.
 - Basic pagination with Previous and Next buttons.
 - No infinite scrolling.
 
 ### UI Design Reference
 
-The wireframes show the proposed layout and navigation for the Home and Search pages.
+The wireframes show the proposed layouts for Home, Search, and Rankings.
 
 ![Home page wireframe](design-reference/home-design-reference.png)
 
 ![Search page wireframe](design-reference/search-design-reference.png)
+
+![Rankings page wireframe](design-reference/rankings-design-reference.png)
 
 ### Dataset
 
@@ -83,7 +86,7 @@ Use the **TMDB 5000 Movies dataset in JSON format**. The following fields suppor
 
 | Dataset field  | Purpose                                      |
 | -------------- | -------------------------------------------- |
-| `id`           | TMDB movie ID used to look up movie details   |
+| `id`           | TMDB movie ID used to look up movie details  |
 | `title`        | Movie titles and search                      |
 | `poster_path`  | Movie posters                                |
 | `genres`       | Genre filtering and movie details            |
@@ -93,7 +96,7 @@ Use the **TMDB 5000 Movies dataset in JSON format**. The following fields suppor
 | `popularity`   | Popular collection                           |
 | `overview`     | Movie synopsis                               |
 
-**Collection logic:**
+#### Movie display order
 
 - **Discover:** Show movies in the order they appear in `data/movies.json`, with 20 movies per page.
 - **Popular:** Sort by `popularity`, highest first.
