@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('node:path');
 const catalog = require('../data/movies.json');
+const { registerSearchRoutes } = require('./search');
 
 const pageSize = 20;
 
@@ -19,6 +20,8 @@ function createApp(movies = catalog) {
     const items = movies.slice(start, start + pageSize);
     res.json({ items, page, pageSize, total: movies.length });
   });
+
+  registerSearchRoutes(app, movies);
 
   app.use(express.static(path.join(__dirname, '../public')));
 

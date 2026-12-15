@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search movies · Streamly</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/search.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="page-width header-content">
+      <h1>Streamly</h1>
+      <nav aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/search.html" aria-current="page">Search</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page-width">
+    <h2 id="search-heading" tabindex="-1">Search movies</h2>
+    <form id="search-form" class="search-form">
+      <label class="search-title">
+        Title
+        <input id="title-input" type="search" placeholder="Search by movie title">
+      </label>
+      <label>
+        Genre
+        <select id="genre-select">
+          <option value="">All genres</option>
+        </select>
+      </label>
+      <label>
+        Release year
+        <select id="year-select">
+          <option value="">All years</option>
+        </select>
+      </label>
+      <button id="search-button" type="submit">Search</button>
+    </form>
+    <p id="search-status" role="status"></p>
+    <ul id="movie-grid" class="movie-grid" aria-label="Search results"></ul>
+    <nav id="pagination" class="pagination" aria-label="Result pages" hidden>
+      <button id="previous-page" type="button" disabled>Previous</button>
+      <span id="page-number" aria-live="polite"></span>
+      <button id="next-page" type="button" disabled>Next</button>
+    </nav>
+  </main>
+</body>
+</html>
