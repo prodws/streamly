@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('node:path');
 const catalog = require('../data/movies.json');
+const { registerSearchRoutes } = require('./search');
 
 const pageSize = 20;
 
@@ -20,6 +21,7 @@ function createApp(movies = catalog) {
     res.json({ items, page, pageSize, total: movies.length });
   });
 
+  registerSearchRoutes(app, movies);
   app.get('/api/movies/:id', (req, res) => {
     const movie = movies.find(m => m.id == req.params.id);
     if (!movie) {
