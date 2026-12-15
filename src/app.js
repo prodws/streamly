@@ -20,6 +20,14 @@ function createApp(movies = catalog) {
     res.json({ items, page, pageSize, total: movies.length });
   });
 
+  app.get('/api/movies/:id', (req, res) => {
+    const movie = movies.find(m => m.id == req.params.id);
+    if (!movie) {
+      return res.status(404).json({ error: 'Movie not found.' });
+    }
+    res.json(movie);
+  });
+
   app.use(express.static(path.join(__dirname, '../public')));
 
   return app;

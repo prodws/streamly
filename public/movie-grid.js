@@ -29,7 +29,11 @@ export function renderMovieGrid(grid, movies) {
     title.className = 'movie-title';
     title.textContent = movie.title;
 
-    card.append(poster, title);
+    const link = document.createElement('a');
+    link.href = `/movie.html?id=${movie.id}`;
+    link.append(poster, title);
+
+    card.append(link);
     grid.append(card);
   }
 }
