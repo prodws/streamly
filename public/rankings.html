@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rankings — Streamly</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/rankings.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="page-width header-content">
+      <h1>Streamly</h1>
+      <nav aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/search.html">Search</a>
+        <a href="/rankings.html" aria-current="page">Rankings</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page-width">
+    <h2 id="rankings-heading" tabindex="-1">Rankings</h2>
+    <div class="ranking-tabs" role="tablist" aria-label="Movie rankings">
+      <button id="popular-tab" type="button" role="tab" aria-selected="true" data-ranking="popular">Popular</button>
+      <button id="latest-tab" type="button" role="tab" aria-selected="false" data-ranking="latest">Latest</button>
+      <button id="top-rated-tab" type="button" role="tab" aria-selected="false" data-ranking="top-rated">Top Rated</button>
+      <button id="most-voted-tab" type="button" role="tab" aria-selected="false" data-ranking="most-voted">Most Voted</button>
+    </div>
+    <p id="ranking-status" role="status">Loading movies…</p>
+    <ul id="movie-grid" class="movie-grid" aria-label="Ranked movies"></ul>
+    <nav id="pagination" class="pagination" aria-label="Ranking pages" hidden>
+      <button id="previous-page" type="button" disabled>Previous</button>
+      <span id="page-number" aria-live="polite"></span>
+      <button id="next-page" type="button" disabled>Next</button>
+    </nav>
+  </main>
+</body>
+</html>
