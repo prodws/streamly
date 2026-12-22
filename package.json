@@ -7,6 +7,12 @@
   },
   "scripts": {
     "test": "cucumber-js",
+    "test:gui": "npm run test:selenium && npm run test:cypress",
+    "test:selenium": "node --test --test-concurrency=1 tests/gui/selenium/*.test.js",
+    "test:cypress": "cypress run",
+    "cypress:open": "cypress open",
+    "perf:overload": "node performance/overload/run-overload.js",
+    "perf:micro": "node benchmarks/run-benchmarks.js",
     "start": "node src/server.js",
     "dev": "node --watch src/server.js"
   },
@@ -29,6 +35,11 @@
   },
   "devDependencies": {
     "@cucumber/cucumber": "^13.3.0",
+    "autocannon": "^9.0.0",
+    "cypress": "^15.0.0",
     "selenium-webdriver": "^4.55.0"
+  },
+  "overrides": {
+    "semver": "^7.8.6"
   }
 }

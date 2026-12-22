@@ -22,6 +22,14 @@ Run the Cucumber suite and regenerate the HTML report from the project root.
 npm test -- --format html:test-report.html
 ```
 
+## Automated testing and performance
+
+Streamly includes BDD scenarios, GUI suites in Selenium and Cypress, load
+tests, and microbenchmarks. See [`docs/PART_2.md`](docs/PART_2.md) for the
+project scope and team responsibilities, and
+[`docs/testing/README.md`](docs/testing/README.md) for test commands and
+methodology.
+
 ## Movie data
 
 `data/movies.json` contains 4,594 movies from the [TMDB 5000 Movie Dataset](https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata), with poster paths added from [The Movies Dataset](https://www.kaggle.com/datasets/rounakbanik/the-movies-dataset).
